@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="土屋 晴哉 (Tsuchiya Haruchika) のポートフォリオ・プロフィールページ。Web開発、React、Gitなどのスキルを掲載しています。">
+    <title>土屋 晴哉 — ポートフォリオ</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="animations.css">
+    <link rel="icon" href="data:;base64,iVBORw0KGgo="> <!-- シンプルな空のfavicon -->
+</head>
+<body>
+    <div class="page-bg">
+        <div class="container">
+            <header class="hero" id="hero">
+                <nav class="top-nav" aria-label="グローバルナビ">
+                    <ul>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#education">学歴</a></li>
+                        <li><a href="#qualifications">資格・実績</a></li>
+                        <li><a href="#contact">連絡先</a></li>
+                    </ul>
+                </nav>
+                <div class="avatar" aria-hidden="true">
+                    <!-- シンプルなSVGアバター -->
+                    <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="g" x1="0" x2="1">
+                                <stop offset="0%" stop-color="#3b82f6" />
+                                <stop offset="100%" stop-color="#0ea5a4" />
+                            </linearGradient>
+                        </defs>
+                        <circle cx="60" cy="60" r="58" fill="url(#g)" />
+                        <circle cx="60" cy="48" r="18" fill="#fff" opacity="0.95" />
+                        <path d="M30 95c8-18 40-18 60 0" fill="#fff" opacity="0.95" />
+                    </svg>
+                </div>
+                <div class="hero-text">
+                    <h1>土屋 晴哉 <span class="jp-name">(Tsuchiya Haruchika)</span></h1>
+                    <p class="subtitle">Web開発 | フロントエンド / React / UI設計</p>
+                    <p class="lead">使いやすく、美しいインターフェースをつくります。React を用いたモダンな開発が得意です。</p>
+                    <div class="hero-cta">
+                        <button class="btn primary" id="contact-btn" type="button" aria-haspopup="true" aria-expanded="false">お問い合わせ</button>
+                        <a class="btn ghost" href="#education">学歴を見る</a>
+                    </div>
+                </div>
+            </header>
+
+            <main>
+                <section id="about" class="card">
+                    <h2>プロフィール</h2>
+                    <p>秋田県立大学 システム科学技術学部 知能メカトロニクス学科の2年生です。</p>
+                    <p>プラモデルの制作を通じてものづくりに親しみ、創造力を磨いてきました。</p>
+                    <p>現在は、5軸多関節ロボットの制御に取り組んでおり、ロボットの設計や制御技術に強い関心を持っています。</p>
+                    <p>また、ユーザーにとって使いやすく分かりやすいインターフェース設計にも興味があり、Reactを用いたアプリケーション開発に力を入れています。</p>
+                    <p>私は、機械工学・電子工学・情報工学・制御工学などを統合した学際的分野である<strong>メカトロニクス領域（Mechatronics）</strong>を得意としています。機械システムに知能を付与し、高度な制御や自動化を実現する技術の研究・開発に取り組んでいます。</p>
+                </section>
+
+                <section id="qualifications" class="card">
+                    <h2>資格・実績</h2>
+                    <ul class="skill-list">
+                        <li class="chip black">実用英語技能検定2級</li>
+                        <li class="chip black">普通自動車第一種免許</li>
+                        <li class="chip black">乙種第４類危険物取扱者</li>
+                    </ul>
+                </section>
+
+                <section id="education" class="card">
+                    <h2>学歴</h2>
+                    <p class="small">学歴は年月順に記載しています（例: 入学・卒業）。</p>
+                    <table class="edu-table" summary="学歴の一覧">
+                        <thead>
+                            <tr>
+                                <th class="col-year">年</th>
+                                <th class="col-month">月</th>
+                                <th class="col-entry">学歴・備考</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>2021</td>
+                                <td>4</td>
+                                <td>静岡県立御殿場南高等学校　入学</td>
+                            </tr>
+                            <tr>
+                                <td>2024</td>
+                                <td>3</td>
+                                <td>静岡県立御殿場南高等学校　卒業</td>
+                            </tr>
+                            <tr>
+                                <td>2024</td>
+                                <td>4</td>
+                                <td>秋田県立大学　システム科学技術学部 知能メカトロニクス学科　入学（在学中）</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <section id="contact" class="card">
+                    <h2>連絡先</h2>
+                    <p>ご連絡は下記メールアドレスまでお気軽にどうぞ。</p>
+                    <p><strong>Email:</strong> <a id="contact-mailto-link" href="mailto:b26n040@akita-pu.ac.jp?subject=%E3%83%9D%E3%83%BC%E3%83%88%E3%83%95%E3%82%A9%E3%83%AA%E3%82%AA%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6">b26n040@akita-pu.ac.jp</a></p>
+                    <p class="small">※ 件名に「ポートフォリオについて」と入れて頂けると助かります。</p>
+                </section>
+            </main>
+
+            <!-- mailto 選択ポップオーバー -->
+            <div id="mailto-popover" class="mailto-popover" role="dialog" aria-hidden="true">
+                <div class="popover-inner">
+                    <p class="muted">送信方法を選択してください</p>
+                    <ul>
+                        <li><a id="mailto-local" class="btn" href="mailto:b26n040@akita-pu.ac.jp?subject=%E3%83%9D%E3%83%BC%E3%83%88%E3%83%95%E3%82%A9%E3%83%AA%E3%82%AA%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6" title="メールアプリで開く">メールアプリで開く</a></li>
+                        <li><a id="mailto-gmail" class="btn ghost" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&fs=1&to=b26n040@akita-pu.ac.jp&su=%E3%83%9D%E3%83%BC%E3%83%88%E3%83%95%E3%82%A9%E3%83%AA%E3%82%AA%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6">Gmail で開く</a></li>
+                        <li><a id="mailto-outlook" class="btn ghost" target="_blank" rel="noopener" href="https://outlook.live.com/owa/?path=/mail/action/compose&to=b26n040@akita-pu.ac.jp">Outlook.com で開く</a></li>
+                    </ul>
+                    <div style="text-align:right;margin-top:8px;"><button id="mailto-cancel" class="btn ghost" type="button">キャンセル</button></div>
+                </div>
+            </div>
+
+            <footer>
+                <p>&copy; 2025 土屋 晴哉 — All Rights Reserved.</p>
+            </footer>
+        </div>
+        </div>
+        <!-- Admission Policy Modal (表示: 同意するまで入場不可) -->
+        <div id="admission-overlay" class="admission-overlay" aria-hidden="true" role="dialog" aria-modal="true" style="display:none">
+            <div class="admission-modal" role="document" aria-labelledby="admission-title">
+                <h3 id="admission-title">アドミッションポリシー — ご同意ください</h3>
+                <div class="policy-body">
+                    <p>このサイトへのアクセスには、以下の方針にご同意いただく必要があります。ご同意いただけない場合は閲覧できません。</p>
+                    <h4>1. 利用目的</h4>
+                    <p>当サイトは個人のポートフォリオとして情報提供を行います。商業利用・権利侵害・誹謗中傷を目的とした利用は固くお断りします。</p>
+                    <h4>2. 禁止事項</h4>
+                    <ul>
+                        <li>コンテンツの無断転載・再配布</li>
+                        <li>攻撃的、差別的、違法な目的での利用</li>
+                        <li>サイトの脆弱性を悪用する行為</li>
+                    </ul>
+                    <h4>3. 免責</h4>
+                    <p>当サイトの情報は趣旨に沿って提供されますが、正確性や完全性を保証するものではありません。情報利用による損害について責任を負いかねます。</p>
+                    <h4>4. 個人情報</h4>
+                    <p>ここで提供される連絡先は問い合わせ目的でのみ使用してください。個人情報を収集する場合は別途明示します。</p>
+                    <p class="small">ご同意いただける場合は「同意する」をクリックしてください。同意はこのセッション内で記憶され、ブラウザを閉じると再確認を求めます。</p>
+                </div>
+                <div class="policy-actions">
+                    <button id="admit-decline" class="btn ghost" type="button">同意しない</button>
+                    <button id="admit-accept" class="btn primary" type="button">同意する</button>
+                </div>
+                <div id="decline-area" style="display:none" class="decline-note">
+                    <div class="admission-locked">
+                        <p>ご同意いただけないため、閲覧は許可されません。</p>
+                        <p>同意する場合は下のボタンを押してください。</p>
+                        <div>
+                            <button id="admit-reconsider" class="btn primary" type="button">再検討して同意する</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+</body>
+<script>
+// Admission policy enforcement
+(function(){
+    const overlay = document.getElementById('admission-overlay');
+    const accept = document.getElementById('admit-accept');
+    const decline = document.getElementById('admit-decline');
+    const reconsider = document.getElementById('admit-reconsider');
+    const declineArea = document.getElementById('decline-area');
+
+    const STORAGE_KEY = 'admissionConsent_v1_session';
+
+    function showOverlay(){
+        overlay.style.display = '';
+        overlay.setAttribute('aria-hidden','false');
+        // focus trap: focus first interactive
+        const focusable = overlay.querySelector('button, a');
+        if(focusable) focusable.focus();
+        document.body.style.overflow = 'hidden';
+    }
+    function hideOverlay(){
+        overlay.style.display = 'none';
+        overlay.setAttribute('aria-hidden','true');
+        document.body.style.overflow = '';
+    }
+
+    function lockOut(){
+        // show decline area
+        declineArea.style.display = '';
+        // keep overlay visible and prevent other interactions
+        overlay.setAttribute('aria-hidden','false');
+        document.body.style.overflow = 'hidden';
+    }
+
+    // 初期チェック
+    try{
+        const stored = sessionStorage.getItem(STORAGE_KEY);
+        if(stored === 'accepted'){
+            hideOverlay();
+        } else {
+            showOverlay();
+        }
+    }catch(e){
+        // sessionStorage にアクセスできない場合は常に表示
+        showOverlay();
+    }
+
+    accept.addEventListener('click', function(){
+        try{ sessionStorage.setItem(STORAGE_KEY,'accepted'); }catch(e){}
+        hideOverlay();
+    });
+
+    decline.addEventListener('click', function(){
+        lockOut();
+    });
+
+    reconsider.addEventListener('click', function(){
+        try{ sessionStorage.setItem(STORAGE_KEY,'accepted'); }catch(e){}
+        hideOverlay();
+    });
+
+    // キーボードでの脱出防止: overlay 表示中は ESC を無効にしない（ここでは何もしない）
+    // 必要なら追加で focus-trap ライブラリ相当の処理を入れられます。
+})();
+
+// mailto ポップオーバー動作
+(function(){
+    const btn = document.getElementById('contact-btn');
+    const pop = document.getElementById('mailto-popover');
+    const cancel = document.getElementById('mailto-cancel');
+    const container = document.querySelector('.container');
+
+    if(!btn || !pop) return;
+
+    function openPopover(){
+        pop.setAttribute('aria-hidden','false');
+        btn.setAttribute('aria-expanded','true');
+        pop.classList.add('open');
+        // フォーカスを最初のリンクへ
+        const first = pop.querySelector('a, button');
+        if(first) first.focus();
+        // 位置調整（ボタンの近くに表示）
+        const rect = btn.getBoundingClientRect();
+        const popRect = pop.getBoundingClientRect();
+        // 画面内で見える位置にする
+        const left = Math.min(Math.max(rect.left + window.scrollX - (popRect.width/2) + rect.width/2, 12), window.innerWidth - popRect.width - 12);
+        const top = rect.bottom + window.scrollY + 10;
+        pop.style.left = left + 'px';
+        pop.style.top = top + 'px';
+    }
+
+    function closePopover(){
+        pop.setAttribute('aria-hidden','true');
+        btn.setAttribute('aria-expanded','false');
+        pop.classList.remove('open');
+    }
+
+    btn.addEventListener('click', function(e){
+        e.preventDefault();
+        const isOpen = pop.classList.contains('open');
+        (isOpen? closePopover : openPopover)();
+    });
+
+    cancel.addEventListener('click', function(){ closePopover(); });
+
+    // クリック外で閉じる
+    document.addEventListener('click', function(e){
+        if(!pop.classList.contains('open')) return;
+        if(pop.contains(e.target) || btn.contains(e.target)) return;
+        closePopover();
+    });
+
+    // ESC で閉じる
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closePopover(); });
+})();
+</script>
+</html>
+<script>
+// UI effects: ripple on click, button press, and scroll reveal
+(function(){
+    // Ripple effect for buttons
+    document.addEventListener('click', function(e){
+        const btn = e.target.closest('.btn');
+        if(!btn) return;
+        // create ripple element
+        const rect = btn.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height) * 1.2;
+        const ripple = document.createElement('span');
+        ripple.className = 'ripple';
+        ripple.style.width = ripple.style.height = size + 'px';
+        ripple.style.left = (e.clientX - rect.left - size/2) + 'px';
+        ripple.style.top = (e.clientY - rect.top - size/2) + 'px';
+        btn.appendChild(ripple);
+        ripple.addEventListener('animationend', function(){ ripple.remove(); });
+    });
+
+    // Press visual feedback
+    document.addEventListener('pointerdown', function(e){
+        const btn = e.target.closest('.btn'); if(!btn) return; btn.classList.add('pressed');
+    });
+    document.addEventListener('pointerup', function(e){
+        const btn = e.target.closest('.btn'); if(!btn) return; btn.classList.remove('pressed');
+    });
+    document.addEventListener('pointerleave', function(e){
+        const btn = e.target.closest('.btn'); if(!btn) return; btn.classList.remove('pressed');
+    });
+
+    // Scroll reveal using IntersectionObserver (expanded targets and batched callback)
+    const targets = document.querySelectorAll([
+        '.card',
+        '.hero-text > *',
+        '.chip',
+        '.edu-table tbody tr',
+        'footer',
+        '.top-nav ul li',
+        '.hero .avatar',
+        '.subtitle',
+        '.hero-cta .btn',
+        '.mailto-popover'
+    ].join(','));
+    targets.forEach(t => t.classList.add('reveal'));
+
+    // Batched observer: collect entries then process in one RAF tick to reduce churn
+    let entryQueue = [];
+    let scheduled = false;
+    const processQueue = (obs) => {
+        if(scheduled) return;
+        scheduled = true;
+        requestAnimationFrame(() => {
+            const entries = entryQueue.slice();
+            entryQueue.length = 0;
+            scheduled = false;
+            entries.forEach(entry => {
+                if(entry.isIntersecting){
+                    const el = entry.target;
+                    el.classList.add('visible');
+                    const parent = el.closest('.stagger');
+                    if(parent) parent.classList.add('play');
+                    obs.unobserve(el);
+                }
+            });
+        });
+    };
+
+    const io = new IntersectionObserver((entries, obs) => {
+        entries.forEach(e => entryQueue.push(e));
+        processQueue(obs);
+    }, { threshold: 0.08, rootMargin: '0px 0px -12% 0px' });
+
+    targets.forEach(t => io.observe(t));
+})();
+</script>
