@@ -1,0 +1,94 @@
+/* アニメーション専用ファイル
+   - ヒーロー・ボタン・アバター等のkeyframesをここで管理
+   - 汎用ユーティリティクラスも追加
+*/
+
+/* フェードアップ（段差フェード用） */
+.hero-text{ /* 親はここでは通常表示にしておく */
+    opacity:1; transform:none;
+}
+.hero-text > *{ opacity:0; transform:translateY(10px); }
+.hero-text h1{ animation:fadeUp 700ms ease-out 120ms forwards }
+.hero-text .jp-name{ animation:fadeUp 700ms ease-out 220ms forwards }
+.hero-text .subtitle{ animation:fadeUp 800ms ease-out 320ms forwards }
+.hero-text .hero-cta{ animation:fadeUp 800ms ease-out 420ms forwards }
+@keyframes fadeUp{ to{ opacity:1; transform:none } }
+
+/* ゆっくり流れるシマー（光の流れ） */
+.hero::after{
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, rgba(255,255,255,0.02) 0%, rgba(191,163,107,0.03) 40%, rgba(255,255,255,0.01) 100%);
+    background-size: 300% 100%;
+    mix-blend-mode: overlay;
+    opacity: 0.6;
+    pointer-events: none;
+    z-index: 0;
+    border-radius: 12px;
+    animation: shimmer 9s linear infinite;
+}
+@keyframes shimmer{ 0%{ background-position:0% 50% } 50%{ background-position:100% 50% } 100%{ background-position:0% 50% } }
+
+/* アバターのわずかな浮遊 */
+.avatar{ animation: floaty 6.8s ease-in-out infinite }
+@keyframes floaty{ 0%{ transform: translateY(0) } 50%{ transform: translateY(-6px) } 100%{ transform: translateY(0) } }
+
+/* ボタンのシャイン（hoverで移動） */
+.btn.primary{ position: relative; overflow: hidden }
+.btn.primary::after{
+    content: '';
+    position: absolute;
+    top: -40%; left: -30%;
+    width: 40%; height: 180%;
+    background: linear-gradient(120deg, rgba(255,255,255,0.18), rgba(255,255,255,0.02), rgba(255,255,255,0.12));
+    transform: rotate(20deg) translateX(-120%);
+    transition: transform .9s cubic-bezier(.2,.9,.2,1);
+    pointer-events: none;
+}
+.btn.primary:hover::after{ transform: rotate(20deg) translateX(220%) }
+
+/* 汎用アニメーションユーティリティ（簡単に要素へ追加可能） */
+.fade-in{ animation: fadeInUtility .8s ease-out both }
+@keyframes fadeInUtility{ from{ opacity:0; transform: translateY(6px) } to{ opacity:1; transform:none } }
+
+.pulse{ animation: pulseEase 2.6s ease-in-out infinite }
+@keyframes pulseEase{ 0%{ transform: scale(1) } 50%{ transform: scale(1.02) } 100%{ transform: scale(1) } }
+
+.slow-rotate{ animation: slowRotate 14s linear infinite }
+@keyframes slowRotate{ from{ transform: rotate(0deg) } to{ transform: rotate(360deg) } }
+
+/* ステージ：遅延付きで子要素を順に表示するユーティリティ（JSで delay を調整して使う想定） */
+.stagger > *{ opacity:0; transform: translateY(8px); }
+.stagger.play > *{ animation:fadeUp 560ms cubic-bezier(.22,.9,.3,1) forwards }
+.stagger.play > *:nth-child(1){ animation-delay: 0.08s }
+.stagger.play > *:nth-child(2){ animation-delay: 0.18s }
+.stagger.play > *:nth-child(3){ animation-delay: 0.28s }
+.stagger.play > *:nth-child(4){ animation-delay: 0.38s }
+
+/* 小さな配慮：will-change を必要箇所に付与して描画性能を向上 */
+.avatar, .hero-text h1, .btn.primary::after{ will-change: transform, opacity }
+
+/* ===== Button ripple and press effect ===== */
+.ripple{
+    position: absolute;
+    border-radius: 50%;
+    transform: scale(0);
+    /* 弱めのリップル: 不透明度を下げ、色を控えめに */
+    background: radial-gradient(circle, rgba(255,255,255,0.72) 0%, rgba(255,255,255,0.12) 22%, rgba(255,255,255,0.02) 60%);
+    opacity: 0.75;
+    pointer-events: none;
+    /* 少し短めのアニメーションで弱めに見せる */
+    animation: ripple 420ms cubic-bezier(.22,.8,.3,1) forwards;
+}
+@keyframes ripple{ to{ transform: scale(2.4); opacity: 0 } }
+
+/* ボタン押下の縮小をわずかに弱める */
+.btn.pressed{ transform: scale(0.992); transition: transform .10s ease }
+
+/* ===== Scroll reveal utility ===== */
+.reveal{ opacity: 0; transform: translateY(12px); transition: opacity .64s ease, transform .64s ease }
+.reveal.visible{ opacity: 1; transform: none }
+
+/* Make sure ripple children are positioned relative to button */
+.btn{ position: relative; overflow: hidden }
